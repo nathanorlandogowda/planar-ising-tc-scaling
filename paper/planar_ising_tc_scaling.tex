@@ -1,0 +1,492 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\parop}{par}
+\newcommand{\Tc}{T_{\mathrm{c}}}
+\newcommand{\qmax}{q_{\max}}
+\newcommand{\Kc}{K_{\mathrm{c}}}
+
+\title{\textbf{Refuting Apollonian Ising Optimality\\ for Every Coordination Number $q_{\max} \ge 8$}}
+
+\author{Nathan Orlando Gowda\\[4pt]
+\small Digital Business Study Program, Faculty of Economics and Business,\\
+\small Universitas Padjadjaran, Sumedang, Indonesia\\
+\small \texttt{nathan25002@mail.unpad.ac.id} \quad ORCID: \href{https://orcid.org/0009-0008-6953-8905}{0009-0008-6953-8905}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the uniform nearest-neighbor ferromagnetic Ising model on periodic planar tessellations of the Euclidean plane with maximal coordination number $\qmax$, Joseph and Boettcher [\emph{Phys.\ Rev.\ E} \textbf{113}, 064113 (2026)] proved the linear upper bound $\Tc/J \le [\artanh(\tan(\pi/(2\qmax)))]^{-1} \sim (2/\pi)\qmax$, while Joseph, Walsh, and Boettcher [\emph{Phys.\ Rev.\ E} \textbf{114}, 024133 (2026)] constructed iterated triangulations with logarithmic growth $\Tc/J \sim (2/\ln 2)\ln \qmax$ and conjectured that the Apollonian continuation $\Tc^*(\qmax)$ is the ultimate upper bound for all $\qmax \ge 6$. Recently, He [Zenodo \texttt{10.5281/zenodo.24699098} (Nov.\ 2026)] refuted the conjecture at $\qmax = 192$ and established asymptotic $\Theta(\sqrt{q})$ scaling, leaving the smallest counterexample degree and low-degree regime open. Here we refute the Apollonian bound for \emph{every} integer $\qmax \ge 8$, including the first nontrivial Apollonian lattice itself ($\qmax = 12$, Laves-Star). Introducing an $S_3$-symmetric mid-triangle cavity gadget with an exact closed-form decimation transfer law, we construct an $8$-vertex-per-unit-cell convex planar triangulation $\mathcal{C}_{12}^{(2)}$ ($\Tc/J \approx 5.0238$) strictly exceeding Laves-Star ($\Tc^*(12)/J \approx 5.0071$) with a pure exact rational certificate, and a $17$-vertex triangulation $\mathcal{C}_{12}^{(3)}$ reaching $\Tc/J \approx 5.2071$. Combining explicit supercell cavity triangulations for $q \in \{8,\dots,11\}$ and a complete dyadic block $q_0 \in \{12,\dots,23\}$ exceeding $\Tc^*(q_0+1)$ with iterative triangulation and a local planar degree-bumping lemma establishes $\Tc^{\max}(q) > \Tc^*(q)$ for all integers $q \ge 8$. At $\qmax = 7$, a uniform $(7,7,7,3)$ triangulation improves the best known critical temperature from $3.845$ to $3.9107$. We also give a self-contained Kac--Ward / $3$-orientation upper bound $\Tc(G)/J < \sqrt{12(\qmax - 3)}$ (sharpened asymptotically to $\sqrt{8\qmax - 16} + 7.75$ via Dvo\v{r}\'ak--Mohar) and a universal lower bound $\Tc(\mathcal{F}_m)/J > \Tc(\mathcal{B}_m)/J > \sqrt{4m/\ln 3}$ for all $m \ge 1$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Consider the classical nearest-neighbor ferromagnetic Ising model with uniform coupling $J > 0$ on a connected, simple, locally finite periodic planar graph $G = (V, E)$ embedded in $\mathbb{R}^2$ (a periodic tessellation of the Euclidean plane under a rank-$2$ Bravais lattice $\Lambda \cong \mathbb{Z}^2$). Writing $t = \tanh(\beta J) \in (0,1)$ with $\beta = 1/T$ ($k_{\mathrm{B}} = 1$), the critical temperature $\Tc(G)$ is determined by the unique critical weight $t_{\mathrm{c}}(G) = \tanh(J/\Tc(G)) \in (0,1)$ at which the free energy per site is non-analytic. How large can $\Tc(G)/J$ be as a function of the maximal coordination number $\qmax(G) = \max_{v \in V} \deg_G(v)$?
+
+Two recent papers established a wide asymptotic gap for this extremal problem. First, Joseph and Boettcher~\cite{JB2026} used the Kac--Ward formalism to prove the exact universal upper bound
+\begin{equation}\label{eq:jb-linear}
+\frac{\Tc(G)}{J} \;\le\; \frac{1}{\artanh\!\bigl(\tan(\pi / (2\qmax))\bigr)} \;\sim\; \frac{2}{\pi}\,\qmax \qquad (\qmax \to \infty),
+\end{equation}
+which is sharp for the honeycomb ($\qmax = 3$), square ($\qmax = 4$), and triangular ($\qmax = 6$, $\Tc^\Delta/J = 4/\ln 3 \approx 3.640957$) lattices. Second, Joseph, Walsh, and Boettcher~\cite{JWB2026} introduced \emph{iterative triangulation}: inserting a degree-$3$ vertex into every triangular face of a base triangulation $\Lambda$ doubles $\qmax \mapsto 2\qmax$ and maps the critical weight via the exact star-triangle recursion
+\begin{equation}\label{eq:g-h}
+t_{\mathrm{c}}' = g(t_{\mathrm{c}}), \qquad
+g(t) = \frac{2t}{1 + t + \sqrt{1 + 6t - 7t^2}}, \qquad
+h(t) = g^{-1}(t) = \frac{t(1+t)}{1 + t(2t-1)}.
+\end{equation}
+Starting from the triangular lattice $\Delta$ ($t_{\mathrm{c}}^\Delta = 2 - \sqrt{3}$), iterative triangulation produces the \emph{Apollonian} family $\Delta_n$ ($\Delta_0 = \Delta$ with $\qmax = 6$, $\Delta_1 = \text{Laves-Star}$ with $\qmax = 12$ and $\Tc/J \approx 5.00705$, $\Delta_2 = \text{Compass-Rose}$ with $\qmax = 24$ and $\Tc/J \approx 6.49238$, etc.), whose critical temperatures grow only logarithmically:
+\[
+\frac{\Tc(\Delta_n)}{J} \;=\; \frac{2}{\ln 2}\ln \qmax - 2\ln\ln \qmax - K_\Delta + o(1), \qquad K_\Delta \approx 1.0233.
+\]
+Constructing the unique continuous extension $\Tc^*(q)/J = 1/\artanh(t_{\mathrm{c}}^*(q))$ satisfying $t_{\mathrm{c}}^*(q) = h^n(t_{\mathrm{c}}^*(2^n q))$ and interpolating the Apollonian family ($\Tc^*(6 \cdot 2^n) = \Tc(\Delta_n)$), Joseph, Walsh, and Boettcher~\cite{JWB2026} tested twelve families of planar triangulations and formulated the following conjecture:
+
+\medskip
+\noindent\textbf{Conjecture (Joseph--Walsh--Boettcher~\cite{JWB2026}).} \emph{No periodic planar tessellation $G$ of the Euclidean plane with maximal coordination number $\qmax \ge 6$ can satisfy $\Tc(G) > \Tc^*(\qmax)$.}
+\medskip
+
+In a recent preprint, He~\cite{He2026} refuted this conjecture at $\qmax = 192$ using edge-subdivided triangulations whose comparison model decouples into $m$ parallel two-paths per edge, established the asymptotic square-root order $\Tc^{\max}(q)/J = \Theta(\sqrt{q})$ (with upper bound $2\sqrt{3q}$), and explicitly left open both the optimal leading constant and the smallest coordination number of a counterexample.
+
+In this paper we resolve the entire low-degree regime and refute $\Tc \le \Tc^*(\qmax)$ for \emph{every} integer $\qmax \ge 8$—including the first nontrivial Apollonian lattice itself (Laves-Star, $\qmax = 12$)—while sharpening the universal upper bound and giving an exact universal lower bound for all $m \ge 1$.
+
+\begin{theorem}[Universal Square-Root Upper Bound]\label{thm:upper}
+For every simple periodic planar lattice $G$ in $\mathbb{R}^2$ with maximal coordination number $\qmax \ge 6$ and uniform ferromagnetic coupling $J > 0$,
+\begin{equation}\label{eq:upper-chain}
+\frac{\Tc(G)}{J} \;<\; \frac{1}{t_{\mathrm{c}}(G)} \;\le\; \rho\bigl(W(0)\bigr) \;\le\; \rho\bigl(B(0)\bigr) \;<\; \rho\bigl(A(0)\bigr) \;\le\; \sqrt{12(\qmax - 3)},
+\end{equation}
+where $W(0)$, $B(0)$, and $A(0)$ are respectively the momentum-zero Kac--Ward, non-backtracking (Hashimoto), and adjacency matrices of the unit-cell quotient. Furthermore, invoking the planar spectral radius theorem of Dvo\v{r}\'ak and Mohar~\cite{DM2010} yields the asymptotically tighter bound
+\begin{equation}\label{eq:upper-dm}
+\frac{\Tc(G)}{J} \;<\; \rho\bigl(A(0)\bigr) \;\le\; \sqrt{8\qmax - 16} + 7.75.
+\end{equation}
+\end{theorem}
+
+Equation~\eqref{eq:upper-chain} improves the linear bound~\eqref{eq:jb-linear} quadratically from $O(\qmax)$ to $O(\sqrt{\qmax})$, beats~\eqref{eq:jb-linear} for every $\qmax \ge 29$, and is strictly tighter than~\eqref{eq:upper-dm} for $6 \le \qmax \le 130$. Its proof uses only Euler's formula on the torus, Hall's theorem (Hakimi's $3$-orientation), Cauchy--Schwarz, and elementary spectral domination.
+
+\begin{theorem}[Constructive Square-Root Lower Bound]\label{thm:lower}
+For every integer $m \ge 1$, replacing each edge of the triangular lattice by its direct bond together with $m$ parallel length-$2$ paths produces a simple periodic planar tessellation $\mathcal{B}_m$ of $\mathbb{R}^2$ with $\qmax(\mathcal{B}_m) = 6(m+1)$ whose exact critical coupling $\Kc = J/\Tc(\mathcal{B}_m)$ is the unique positive root of
+\begin{equation}\label{eq:banana-exact}
+\Kc + m\artanh\bigl(\tanh^2 \Kc\bigr) \;=\; \frac{1}{4}\ln 3.
+\end{equation}
+Adding the internal path edges and triangulating the residual faces produces a simple periodic convex planar triangulation $\mathcal{F}_m$ with the same $\qmax(\mathcal{F}_m) = 6(m+1)$ satisfying, for every $m \ge 1$,
+\begin{equation}\label{eq:lower-explicit}
+\frac{\Tc(\mathcal{F}_m)}{J} \;>\; \frac{\Tc(\mathcal{B}_m)}{J} \;>\; \sqrt{\frac{4m}{\ln 3}} \;=\; \sqrt{\frac{2}{3\ln 3}}\,\sqrt{\qmax - 6} \;\approx\; 0.7790\,\sqrt{\qmax - 6},
+\end{equation}
+with exact asymptotic expansion $\Tc(\mathcal{B}_m)/J = \sqrt{2/(3\ln 3)}\,\sqrt{\qmax} + 2/\ln 3 + O(\qmax^{-1/2})$.
+\end{theorem}
+
+Theorems~\ref{thm:upper} and~\ref{thm:lower} pin down the exact extremal order of planar Ising critical temperatures:
+\begin{equation}\label{eq:theta-sqrt}
+\sqrt{\frac{2}{3\ln 3}} \;\le\; \liminf_{q\to\infty}\frac{\Tc^{\max}(q)/J}{\sqrt{q}} \;\le\; \limsup_{q\to\infty}\frac{\Tc^{\max}(q)/J}{\sqrt{q}} \;\le\; \sqrt{8},
+\end{equation}
+where $\Tc^{\max}(q) := \sup\{\Tc(G) : G \text{ simple periodic planar tessellation with } \qmax(G) = q\}$. Structurally, the exponent $1/2$ is forced by Kuratowski planarity: $K_{3,3}$-freeness caps edge density at $|E(H)| \le 3|V(H)|$ and adjacency spectral radius at $\Theta(\sqrt{q})$, whereas the planar banana $K_{2,m}$ achieves $\Theta(\sqrt{q})$ both spectrally and thermodynamically.
+
+At small coordination numbers, the logarithmic conjecture $\Tc \le \Tc^*(\qmax)$ fails far earlier than the asymptotic crossover ($\qmax = 78$ for $\mathcal{F}_m$ and $\qmax = 120$ for $\mathcal{B}_m$).
+
+\begin{theorem}[Direct Refutation of Laves-Star Optimality at $\qmax = 12$]\label{thm:q12}
+Inserting a mid-triangle cavity with depth-$2$ (resp.\ depth-$3$) Apollonian interior into every upward triangle of the triangular lattice yields a simple periodic convex planar triangulation $\mathcal{C}_{12}^{(2)}$ with $8$ vertices per unit cell (resp.\ $\mathcal{C}_{12}^{(3)}$ with $17$ vertices per unit cell) and $\qmax = 12$ satisfying
+\begin{align*}
+\frac{\Tc(\mathcal{C}_{12}^{(3)})}{J} \approx 5.207067
+&\;>\; \frac{\Tc(\mathcal{C}_{12}^{(2)})}{J} \approx 5.023827
+\;>\; \frac{1}{\artanh(197/1000)} \\
+&\;>\; 5.007050 \approx \frac{\Tc(\text{\emph{Laves-Star}})}{J} = \frac{\Tc^*(12)}{J}.
+\end{align*}
+The strict inequality $\Tc(\mathcal{C}_{12}^{(2)}) > \Tc(\text{\emph{Laves-Star}})$ is certified by an explicit finite chain of exact rational inequalities without floating-point arithmetic.
+\end{theorem}
+
+\begin{theorem}[Complete Refutation for Every Integer $\qmax \ge 8$]\label{thm:all-q}
+For every integer $q \ge 8$, there exists a simple periodic convex planar triangulation $G$ of $\mathbb{R}^2$ with $\qmax(G) = q$ such that $\Tc(G) > \Tc^*(q)$.
+\end{theorem}
+
+\begin{remark}[The Remaining Case $\qmax = 7$]\label{rem:q7}
+Since $\qmax = 6$ is proved sharp by~\cite{JB2026}, Theorem~\ref{thm:all-q} leaves $\qmax = 7$ as the sole integer above $6$ where $\Tc \le \Tc^*(\qmax)$ remains open. On the triangular lattice, every hub has only $+1$ spare degree at $\qmax = 7$, creating a one-edge Griffiths bottleneck that precludes two-edge cavity amplification. Placing a degree-$3$ star in one-third of all upward triangles yields a uniform $(7,7,7,3)$ periodic triangulation ($4$ vertices per unit cell) with $\Tc/J \approx 3.910668$, improving on the Spotted Triangular value $3.845$ in~\cite{JWB2026} and approaching $\Tc^*(7)/J \approx 3.932328$ within $0.0217$.
+\end{remark}
+
+\section{Universal Square-Root Upper Bound}\label{sec:upper}
+
+We give a self-contained proof of Theorem~\ref{thm:upper}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Let $G = (V, E)$ be a simple connected periodic planar graph in $\mathbb{R}^2$ with rank-$2$ translation lattice $\Lambda$, finite unit-cell quotient multigraph $G_0 = (V_0, E_0)$, and maximal degree $\qmax \ge 6$.
+
+\emph{Step 1 (Simple toroidal lift).} Because $G$ is locally finite and periodic, edge lengths are bounded above by some $R_{\max} < \infty$. Choose an integer $L \ge 3$ large enough that every nonzero vector $u \in L\Lambda$ satisfies $\|u\|_2 > 2R_{\max}$. Then the $L \times L$ toroidal quotient $G_L = G / (L\Lambda)$ is embedded on the torus $\mathbb{T}^2$ with no self-loops and no parallel edges: any loop or parallel edge in $G_L$ would produce two distinct lifts of a vertex at distance $\le 2R_{\max}$, contradicting the choice of $L$. Moreover, the degree of every vertex in $G_L$ equals its degree in $G$, so $\max_{v \in V(G_L)} \deg_{G_L}(v) = \qmax$.
+
+\emph{Step 2 (Toroidal edge density).} Every nonempty subgraph $H \subseteq G_L$ satisfies
+\begin{equation}\label{eq:torus-density}
+|E(H)| \;\le\; 3|V(H)|.
+\end{equation}
+Indeed, it suffices to verify~\eqref{eq:torus-density} on each connected component $H'$ of $H$. If $|V(H')| \le 2$, then $|E(H')| \le 1 < 3|V(H')|$. If $|V(H')| \ge 3$, then $H'$ is a simple connected graph embedded on $\mathbb{T}^2$. If its embedding on $\mathbb{T}^2$ is non-cellular, cutting along an essential curve in a non-disk face embeds $H'$ in the sphere, where Euler's formula gives $|E(H')| \le 3|V(H')| - 6 < 3|V(H')|$. If its embedding is cellular with $|F(H')|$ faces, then Euler's formula gives $|V(H')| - |E(H')| + |F(H')| = 0$; since $H'$ is simple and $|V(H')| \ge 3$, every facial walk has length at least $3$, so $3|F(H')| \le 2|E(H')|$ and hence $|E(H')| \le 3|V(H')|$. Summing over components yields~\eqref{eq:torus-density}.
+
+\emph{Step 3 ($3$-orientation via Hall's theorem).} Form the bipartite graph $\mathcal{H}$ with left part $E(G_L)$, right part $V(G_L) \times \{1,2,3\}$, and edges connecting each $e = \{u,v\} \in E(G_L)$ to the six slots $(u,i),(v,i)$ ($i=1,2,3$). For any subset $S \subseteq E(G_L)$, let $V(S)$ be the set of endpoints of edges in $S$. Applying~\eqref{eq:torus-density} to the subgraph $(V(S), S)$ gives $|S| \le 3|V(S)| = |N_{\mathcal{H}}(S)|$. By Hall's marriage theorem (Hakimi~\cite{Hakimi1965}), $\mathcal{H}$ admits a matching saturating $E(G_L)$. Orienting each edge $e = \{u,v\}$ out of the endpoint to which it is matched gives an orientation $\vec{E}(G_L)$ with $\deg^+(w) \le 3$ for every $w \in V(G_L)$.
+
+\emph{Step 4 (Spectral radius of $A_L$ and $A(0)$).} Let $A_L$ be the symmetric adjacency matrix of $G_L$, and let $x \in \mathbb{R}^{V(G_L)}$ be any vector with squared norm $N = \sum_v x_v^2 > 0$. Define
+\[
+S^+ := \sum_{(u \to v) \in \vec{E}(G_L)} x_u^2 = \sum_{w} \deg^+(w) x_w^2, \qquad
+S^- := \sum_{(u \to v) \in \vec{E}(G_L)} x_v^2 = \sum_{w} \deg^-(w) x_w^2.
+\]
+Then $0 \le S^+ \le 3N$, $S^- \ge 0$, and $S^+ + S^- = \sum_w \deg_{G_L}(w) x_w^2 \le \qmax N$. By Cauchy--Schwarz,
+\[
+\bigl(x^{\mathsf{T}} A_L x\bigr)^2
+= \Bigl(\sum_{(u \to v) \in \vec{E}(G_L)} 2 x_u x_v\Bigr)^2
+\le 4 S^+ S^-
+\le 4 S^+(\qmax N - S^+).
+\]
+Since $\qmax \ge 6$ implies $3N \le (\qmax - 3)N$ and $S^+ \le 3N$, the algebraic identity
+\[
+12(\qmax - 3)N^2 - 4 S^+(\qmax N - S^+) \;=\; 4(3N - S^+)\bigl((\qmax - 3)N - S^+\bigr) \;\ge\; 0
+\]
+gives $(x^{\mathsf{T}} A_L x)^2 \le 12(\qmax - 3)N^2$, hence $\rho(A_L) \le \sqrt{12(\qmax - 3)}$.
+
+Now let $v \in \mathbb{R}_{>0}^{V_0}$ be a Perron--Frobenius eigenvector of the nonnegative irreducible unit-cell adjacency matrix $A(0)$ with eigenvalue $\lambda = \rho(A(0))$. Lifting $v$ periodically across the $L^2$ cells of $G_L$ yields a positive eigenvector $\tilde{v}$ of $A_L$ with $A_L \tilde{v} = \lambda \tilde{v}$, so $\rho(A(0)) = \lambda = \rho(A_L) \le \sqrt{12(\qmax - 3)}$.
+
+\emph{Step 5 (Kac--Ward and non-backtracking domination).} By Cimasoni's Kac--Ward theorem for periodic planar graphs~\cite{Cimasoni2012,KW1952}, the critical weight $t_{\mathrm{c}} = \tanh(J/\Tc) \in (0,1)$ satisfies $\det(I - t_{\mathrm{c}} W(0)) = 0$, where $W(0)$ is indexed by the $2|E_0|$ directed edges of $G_0$ with entries $W(0)_{e,e'} = e^{i\angle(e,e')/2}$ if $\mathrm{head}(e) = \mathrm{tail}(e')$ and $e' \neq \bar{e}$, and $0$ otherwise. Thus $1/t_{\mathrm{c}}$ is an eigenvalue of $W(0)$, giving $1/t_{\mathrm{c}} \le \rho(W(0))$. Entrywise, $|W(0)_{e,e'}| = B(0)_{e,e'}$ where $B(0)$ is the non-backtracking (Hashimoto) matrix of $G_0$. By induction $|W(0)^k| \le B(0)^k$ entrywise for every $k \ge 1$, so Gel'fand's formula $\rho(M) = \lim_{k\to\infty}\|M^k\|_\infty^{1/k}$ yields $\rho(W(0)) \le \rho(B(0))$.
+
+Finally, lift the Perron eigenvector $v > 0$ of $A(0)$ to directed edges by setting $y_e := v_{\mathrm{head}(e)} > 0$. For every directed edge $e = (u \to w)$ of $G_0$,
+\[
+\bigl(B(0)y\bigr)_e = \sum_{\substack{e'=(w\to z)\\e'\neq \bar{e}}} v_z = \bigl(A(0)v\bigr)_w - v_u = \rho(A(0))y_e - v_u < \rho(A(0))y_e.
+\]
+By the Collatz--Wielandt inequality, $\rho(B(0)) < \rho(A(0))$. Since $\artanh(t_{\mathrm{c}}) = \sum_{j=0}^\infty t_{\mathrm{c}}^{2j+1}/(2j+1) > t_{\mathrm{c}}$ for $t_{\mathrm{c}} \in (0,1)$, we obtain $\Tc(G)/J = 1/\artanh(t_{\mathrm{c}}) < 1/t_{\mathrm{c}}$, completing~\eqref{eq:upper-chain}.
+
+\emph{Step 6 (Asymptotic sharpening).} By Bloch--Floquet diagonalization of the adjacency operator $A_G$ on $\ell^2(V(G))$, $\|A_G\|_{\ell^2\to\ell^2} = \sup_{k\in[-\pi,\pi]^2}\rho(A(k)) = \rho(A(0))$, since $|A(k)| \le A(0)$ entrywise with equality at $k=0$. Applying the planar spectral radius theorem of Dvo\v{r}\'ak and Mohar~\cite{DM2010} to the infinite planar graph $G$ yields $\rho(A(0)) = \|A_G\|_{\ell^2\to\ell^2} \le \sqrt{8\qmax - 16} + 7.75$, proving~\eqref{eq:upper-dm}.
+\end{proof}
+
+\section{Constructive Square-Root Lower Bound}\label{sec:lower}
+
+We now construct the banana tessellations $\mathcal{B}_m$ and triangulated fans $\mathcal{F}_m$ proving Theorem~\ref{thm:lower}.
+
+\begin{definition}[Banana Tessellation $\mathcal{B}_m$ and Triangulated Fan $\mathcal{F}_m$]
+Fix an integer $m \ge 1$ and start from the standard unit-edge triangular lattice $\Delta$ in $\mathbb{R}^2$. For each base edge $e = \{u,v\} \in E(\Delta)$ with midpoint $p_e$ and unit normal $n_e$ pointing into the unique upward triangle bordering $e$, place $m$ internal vertices $w_{e,1}, \dots, w_{e,m}$ at positions $p_e + \alpha_j n_e$ with $0 < \alpha_1 < \dots < \alpha_m < \tfrac{1}{6}$ (well inside the upward triangle, avoiding all other edges).
+\begin{itemize}
+\item The \emph{banana tessellation} $\mathcal{B}_m$ keeps every base edge $\{u,v\}$ and adds the $2m$ straight segments $\{u, w_{e,j}\}$ and $\{v, w_{e,j}\}$ for $1 \le j \le m$.
+\item The \emph{triangulated fan} $\mathcal{F}_m$ adds to $\mathcal{B}_m$ the chain edges $\{w_{e,j}, w_{e,j+1}\}$ ($1 \le j \le m-1$) and, inside each upward base triangle $(u,v,z)$, adds the three edges connecting the outermost vertices $w_{uv,m}, w_{vz,m}, w_{zu,m}$ so that every face of $\mathcal{F}_m$ is a convex triangle.
+\end{itemize}
+\end{definition}
+
+Clearly $\mathcal{B}_m$ and $\mathcal{F}_m$ are simple periodic straight-line planar embeddings in $\mathbb{R}^2$ with $1 + 3m$ vertices per unit cell. Each base hub has degree $6 + 6m = 6(m+1)$, while every internal vertex has degree $2$ in $\mathcal{B}_m$ and degree at most $5$ in $\mathcal{F}_m$. Hence $\qmax(\mathcal{B}_m) = \qmax(\mathcal{F}_m) = 6(m+1)$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
+  % Left panel: Banana/Fan F_m on one edge
+  \begin{scope}[xshift=-3.6cm]
+    \coordinate (U) at (-1.8, 0);
+    \coordinate (V) at (1.8, 0);
+    \coordinate (W1) at (0, 0.55);
+    \coordinate (W2) at (0, 1.15);
+    \coordinate (W3) at (0, 1.75);
+    \draw[thick] (U) -- (V);
+    \foreach \w in {W1,W2,W3} {
+      \draw[blue!70!black] (U) -- (\w) -- (V);
+    }
+    \draw[red!75!black, dashed, thick] (W1) -- (W2) -- (W3);
+    \fill (U) circle (2.2pt) node[below left] {$u$};
+    \fill (V) circle (2.2pt) node[below right] {$v$};
+    \fill[blue!70!black] (W1) circle (1.9pt) node[right=3pt] {$w_1$};
+    \fill[blue!70!black] (W2) circle (1.9pt) node[right=3pt] {$w_2$};
+    \fill[blue!70!black] (W3) circle (1.9pt) node[above=2pt] {$w_m$};
+    \node[align=center] at (0, -0.75) {(a) Edge gadget of $\mathcal{B}_m$ (solid)\\and $\mathcal{F}_m$ (+dashed)};
+  \end{scope}
+
+  % Right panel: Mid-triangle cavity C_12^(2) inside UP-triangle
+  \begin{scope}[xshift=3.2cm, yshift=-0.15cm]
+    \coordinate (P0) at (-2.0, 0);
+    \coordinate (P1) at (2.0, 0);
+    \coordinate (P2) at (0, 3.464);
+    \coordinate (C) at (0, 1.155);
+    \coordinate (W0) at (0, 0.30);
+    \coordinate (W1) at (0.74, 1.58);
+    \coordinate (W2) at (-0.74, 1.58);
+    \coordinate (S01) at (0.25, 1.01);
+    \coordinate (S12) at (0, 1.44);
+    \coordinate (S20) at (-0.25, 1.01);
+    \draw[thick] (P0) -- (P1) -- (P2) -- cycle;
+    \draw[blue!70!black, thick] (P0) -- (W0) -- (P1) -- (W1) -- (P2) -- (W2) -- (P0);
+    \draw[blue!70!black, thick] (W0) -- (W1) -- (W2) -- cycle;
+    \draw[teal!70!black] (W0) -- (C) (W1) -- (C) (W2) -- (C);
+    \draw[red!75!black] (W0) -- (S01) -- (W1) (C) -- (S01);
+    \draw[red!75!black] (W1) -- (S12) -- (W2) (C) -- (S12);
+    \draw[red!75!black] (W2) -- (S20) -- (W0) (C) -- (S20);
+    \fill (P0) circle (2.2pt) node[below left] {$u$};
+    \fill (P1) circle (2.2pt) node[below right] {$v$};
+    \fill (P2) circle (2.2pt) node[above] {$z$};
+    \fill[blue!70!black] (W0) circle (1.9pt) node[below=2pt] {$w_0$};
+    \fill[blue!70!black] (W1) circle (1.9pt) node[right=2pt] {$w_1$};
+    \fill[blue!70!black] (W2) circle (1.9pt) node[left=2pt] {$w_2$};
+    \fill[teal!70!black] (C) circle (1.8pt);
+    \fill[red!75!black] (S01) circle (1.5pt);
+    \fill[red!75!black] (S12) circle (1.5pt);
+    \fill[red!75!black] (S20) circle (1.5pt);
+    \node at (0, -0.50) {(b) $8$-vertex unit cell of $\mathcal{C}_{12}^{(2)}$ ($\qmax = 12$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Planar straight-line gadgets. (a) Replacing every edge of the triangular lattice by $m$ parallel two-paths ($\mathcal{B}_m$) or a triangulated chain fan ($\mathcal{F}_m$) yields $\qmax = 6(m+1)$ and $\Tc/J = \Theta(\sqrt{\qmax})$. (b) Filling each upward triangle of $\Delta$ with the mid-triangle $(w_0,w_1,w_2)$ and a depth-$2$ Apollonian core yields the $8$-vertex triangulation $\mathcal{C}_{12}^{(2)}$ ($\deg u = 12$, $\deg w_i = 7$, $\deg c = 6$, $\deg s_{ij} = 3$), strictly beating Laves-Star.}
+\label{fig:gadgets}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Fix $K = \beta J > 0$. In $\mathcal{B}_m$, each degree-$2$ spin $w_{e,j}$ is coupled only to the endpoints $u, v$ of edge $e$. Summing over $s_{w_{e,j}} \in \{\pm 1\}$ gives
+\[
+\sum_{s_w = \pm 1} e^{K s_w (s_u + s_v)} \;=\; 2\cosh\bigl(K(s_u + s_v)\bigr) \;=\; 2\sqrt{\cosh(2K)}\,\exp\bigl(K_1 s_u s_v\bigr),
+\]
+where $\tanh K_1 = \tanh^2 K$, i.e.\ $K_1 = \artanh(\tanh^2 K)$. Since the $m$ two-paths and the direct edge $\{u,v\}$ act in parallel between $u$ and $v$, decimating all $3m$ internal spins per unit cell maps the Ising partition function of $\mathcal{B}_m$ exactly onto the uniform triangular lattice $\Delta$ with effective coupling
+\[
+K_{\mathrm{eff}}(K) \;=\; K + m\artanh\bigl(\tanh^2 K\bigr).
+\]
+Because $K_{\mathrm{eff}}$ is strictly increasing on $(0,\infty)$ with $\lim_{K\to 0^+} K_{\mathrm{eff}}(K) = 0$ and $\lim_{K\to\infty} K_{\mathrm{eff}}(K) = \infty$, criticality occurs at the unique positive solution $\Kc$ of $K_{\mathrm{eff}}(\Kc) = \Kc^\Delta = \tfrac{1}{4}\ln 3$, establishing~\eqref{eq:banana-exact}.
+
+To prove the universal lower bound~\eqref{eq:lower-explicit}, set $K_0 := \sqrt{\Kc^\Delta / m}$. Since $\Kc^\Delta = \tfrac{1}{4}\ln 3 \approx 0.274653 < 1$ and $m \ge 1$, we have $0 < K_0 < 1$. We use two elementary inequalities valid for all $x > 0$:
+\begin{equation}\label{eq:elem-hyp}
+\artanh(y) > y \quad (0 < y < 1), \qquad \tanh(x) > \frac{x}{1 + x^2/2} \quad (x > 0).
+\end{equation}
+The first follows from $\artanh(y) = \sum_{k=0}^\infty y^{2k+1}/(2k+1)$; the second is equivalent to $(1 + x^2/2)\sinh x - x\cosh x > 0$, whose Taylor series $\sum_{n=2}^\infty \bigl(\frac{1}{(2n+1)!} + \frac{1}{2(2n-1)!} - \frac{1}{(2n)!}\bigr) x^{2n+1}$ has strictly positive coefficients since $\frac{1}{2(2n-1)!} - \frac{1}{(2n)!} = \frac{n-1}{(2n)!} > 0$ for all $n \ge 2$. Applying~\eqref{eq:elem-hyp} at $K_0$ and using $m K_0^2 = \Kc^\Delta$ gives
+\[
+K_{\mathrm{eff}}(K_0) \;>\; K_0 + \frac{m K_0^2}{(1 + K_0^2/2)^2} \;=\; K_0 + \frac{\Kc^\Delta}{(1 + K_0^2/2)^2}.
+\]
+Multiplying by $(1 + K_0^2/2)^2$ and comparing against $\Kc^\Delta (1 + K_0^2/2)^2$, we see that $K_{\mathrm{eff}}(K_0) > \Kc^\Delta$ follows from
+\[
+K_0\bigl(1 + \tfrac{1}{2}K_0^2\bigr)^2 - \Kc^\Delta\bigl(K_0^2 + \tfrac{1}{4}K_0^4\bigr)
+= K_0\Bigl[\bigl(1 + \tfrac{1}{2}K_0^2\bigr)^2 - (\Kc^\Delta K_0)\bigl(1 + \tfrac{1}{4}K_0^2\bigr)\Bigr] > 0,
+\]
+which holds for all $m \ge 1$ because $\Kc^\Delta K_0 < 1$ implies $(\Kc^\Delta K_0)(1 + \tfrac{1}{4}K_0^2) < 1 + \tfrac{1}{4}K_0^2 < (1 + \tfrac{1}{2}K_0^2)^2$. By strict monotonicity of $K_{\mathrm{eff}}$, we conclude $\Kc < K_0 = \sqrt{\Kc^\Delta / m}$, and therefore
+\[
+\frac{\Tc(\mathcal{B}_m)}{J} \;=\; \frac{1}{\Kc} \;>\; \sqrt{\frac{m}{\Kc^\Delta}} \;=\; \sqrt{\frac{4m}{\ln 3}} \;=\; \sqrt{\frac{2}{3\ln 3}}\,\sqrt{\qmax - 6}.
+\]
+Because $\mathcal{F}_m$ is obtained from $\mathcal{B}_m$ by adding strictly ferromagnetic bonds without changing $\qmax$, Griffiths' second inequality~\cite{Griffiths1967} yields $\Tc(\mathcal{F}_m) \ge \Tc(\mathcal{B}_m)$ (in fact strictly greater, as every chain bond $(w_{e,j}, w_{e,j+1})$ strictly increases the effective coupling between $u$ and $v$). Finally, expanding~\eqref{eq:banana-exact} as $m \to \infty$ gives $m\Kc^2 + \Kc + O(m\Kc^4) = \Kc^\Delta$, hence $\Kc = \sqrt{\Kc^\Delta/m} - \frac{1}{2m} + O(m^{-3/2})$ and
+\begin{align*}
+\frac{\Tc(\mathcal{B}_m)}{J} \;=\; \frac{1}{\Kc}
+&\;=\; \sqrt{\frac{m}{\Kc^\Delta}} + \frac{1}{2\Kc^\Delta} + O(m^{-1/2}) \\
+&\;=\; \sqrt{\frac{2}{3\ln 3}}\,\sqrt{\qmax} + \frac{2}{\ln 3} + O(\qmax^{-1/2}). \qedhere
+\end{align*}
+\end{proof}
+
+Numerically, $\Tc(\mathcal{F}_m)/J$ already exceeds $\Tc^*(6(m+1))/J$ at $m = 12$ ($\qmax = 78$, $9.2921$ vs.\ $9.2024$), and even the bare banana $\mathcal{B}_m$ exceeds $\Tc^*(6(m+1))/J$ for all $m \ge 19$ ($\qmax \ge 120$, $10.3095$ vs.\ $10.2349$).
+
+\section{Mid-Triangle Cavity Decimation and Refutation at $\qmax = 12$}\label{sec:cavity}
+
+To defeat $\Tc^*(\qmax)$ at low coordination numbers—including the first nontrivial Apollonian lattice itself (Laves-Star, $\qmax = 12$)—we introduce a symmetric $3$-terminal planar gadget that invests two edges per hub corner into a strongly correlated inner cavity.
+
+\begin{definition}[Mid-Triangle Cavity Gadget $\mathcal{G}(t_{\mathrm{in}})$]
+Inside a base triangle $(u,v,z)$ of $\Delta$, place three vertices $w_0, w_1, w_2$ slightly inward from the midpoints of $(u,v)$, $(v,z)$, $(z,u)$ respectively, forming the six hub-to-cavity edges $(u,w_0)$, $(v,w_0)$, $(v,w_1)$, $(z,w_1)$, $(z,w_2)$, $(u,w_2)$ and the inner triangle $(w_0,w_1,w_2)$ (see Fig.~\ref{fig:gadgets}(b)). Fill the interior of $(w_0,w_1,w_2)$ with any $S_3$-symmetric planar triangulation $\mathcal{K}$ whose exact decimation produces an effective bond weight $t_{\mathrm{in}} = \parop(t, e_{\mathcal{K}}(t))$ on each of the three edges $(w_0,w_1)$, $(w_1,w_2)$, $(w_2,w_0)$, where $\parop(a,b) := \frac{a+b}{1+ab}$ is the parallel-bond weight operator.
+\end{definition}
+
+\begin{proposition}[Closed-Form Cavity Transfer Formula]\label{prop:cavity-formula}
+Decimating $(w_0,w_1,w_2)$ inside $\mathcal{G}(t_{\mathrm{in}})$ replaces the gadget by three symmetric effective bonds of weight $g_{\mathrm{cav}}(t, t_{\mathrm{in}}) = \tanh K_{\mathrm{g}}$ along $(u,v)$, $(v,z)$, $(z,u)$, where
+\begin{equation}\label{eq:cavity-ratio}
+\left(\frac{1 + g_{\mathrm{cav}}(t, t_{\mathrm{in}})}{1 - g_{\mathrm{cav}}(t, t_{\mathrm{in}})}\right)^{\!2}
+\;=\; e^{4K_{\mathrm{g}}}
+\;=\; 1 + \frac{16 t^2 \lambda_{\mathrm{in}}}{(1 - t^2)^2(\lambda_{\mathrm{in}} + 3)},
+\qquad \lambda_{\mathrm{in}} := \left(\frac{1 + t_{\mathrm{in}}}{1 - t_{\mathrm{in}}}\right)^{\!2}.
+\end{equation}
+In particular, $g_{\mathrm{cav}}(t, t_{\mathrm{in}})$ is strictly increasing in both $t \in (0,1)$ and $t_{\mathrm{in}} \in [0,1)$.
+\end{proposition}
+
+\begin{proof}
+Up to a spin-independent prefactor, the partial partition function of $(w_0,w_1,w_2)$ given boundary spins $(s_u,s_v,s_z) \in \{\pm 1\}^3$ is
+\begin{multline*}
+Z(s_u,s_v,s_z) = \sum_{w_0,w_1,w_2 = \pm 1}
+(1+t s_u w_0)(1+t s_v w_0)(1+t s_v w_1)\\
+\times (1+t s_z w_1)(1+t s_z w_2)(1+t s_u w_2)
+\prod_{i<j}(1 + t_{\mathrm{in}} w_i w_j).
+\end{multline*}
+By $S_3$-symmetry and spin-flip invariance, $Z(s_u,s_v,s_z) = C \exp\bigl(K_{\mathrm{g}}(s_u s_v + s_v s_z + s_z s_u)\bigr)$, so $e^{4K_{\mathrm{g}}} = Z(+,+,+) / Z(+,+,-)$. The inner product $\prod_{i<j}(1 + t_{\mathrm{in}} w_i w_j)$ equals $(1 + t_{\mathrm{in}})^3$ for the two aligned states $w_0 = w_1 = w_2$ and $(1 + t_{\mathrm{in}})(1 - t_{\mathrm{in}})^2$ for the six non-aligned states. Dividing out $(1 + t_{\mathrm{in}})(1 - t_{\mathrm{in}})^2$ leaves $\lambda_{\mathrm{in}}$ on the two aligned states and $1$ on the six non-aligned states:
+\begin{align*}
+\widetilde{Z}(+,+,+) &= \lambda_{\mathrm{in}}\bigl((1+t)^6 + (1-t)^6\bigr) + 3(1-t^2)^2\bigl((1+t)^2 + (1-t)^2\bigr), \\
+\widetilde{Z}(+,+,-) &= (\lambda_{\mathrm{in}} + 3)(1-t^2)^2\bigl((1+t)^2 + (1-t)^2\bigr).
+\end{align*}
+Using $(1+t)^2 + (1-t)^2 = 2(1+t^2)$ and $(1+t)^6 + (1-t)^6 = 2(1+t^2)(1 + 14t^2 + t^4)$, the common factor $2(1+t^2)$ cancels identically, giving
+\[
+\frac{Z(+,+,+)}{Z(+,+,-)}
+= \frac{\lambda_{\mathrm{in}}(1 + 14t^2 + t^4) + 3(1-t^2)^2}{(1-t^2)^2(\lambda_{\mathrm{in}} + 3)}
+= 1 + \frac{16t^2 \lambda_{\mathrm{in}}}{(1-t^2)^2(\lambda_{\mathrm{in}} + 3)}.
+\]
+Since $t^2/(1-t^2)^2$ is strictly increasing on $(0,1)$ and $\lambda_{\mathrm{in}}/(\lambda_{\mathrm{in}}+3) = 1 - 3/(\lambda_{\mathrm{in}}+3)$ is strictly increasing in $\lambda_{\mathrm{in}} \ge 1$, the monotonicity follows immediately.
+\end{proof}
+
+Notice two illuminating limits of~\eqref{eq:cavity-ratio}: at $t_{\mathrm{in}} = 0$ ($\lambda_{\mathrm{in}} = 1$), $e^{4K_{\mathrm{g}}} = ((1+t^2)/(1-t^2))^2$ recovers the bare two-path weight $g_{\mathrm{cav}} = t^2$; as $t_{\mathrm{in}} \to 1$ ($\lambda_{\mathrm{in}} \to \infty$), $e^{4K_{\mathrm{g}}} \to (1 + 14t^2 + t^4)/(1-t^2)^2 = (1 + 3t_2^2)/(1-t_2^2)$ with $t_2 = 2t/(1+t^2)$, matching a single degree-$3$ star of \emph{doubled} coupling $2K$!
+
+\begin{proof}[Proof of Theorem~\ref{thm:q12}]
+Define $\mathcal{C}_{12}^{(d)}$ ($d \in \{2,3\}$) by placing $\mathcal{G}(t_{\mathrm{in}})$ inside every upward triangle of $\Delta$ (leaving downward triangles empty), with $\mathcal{K}$ equal to the $d$-step iterative triangulation of the inner triangle $(w_0,w_1,w_2)$. Counting vertices per unit cell gives $1 + 3 + (3^d - 1)/2$, i.e.\ $8$ vertices ($24$ edges) for $d=2$ and $17$ vertices ($51$ edges) for $d=3$. Each base hub has degree $6 + 6 = 12$; each $w_i$ has degree $4 + (2^d - 1) = 3 + 2^d$ ($7$ for $d=2$, $11$ for $d=3$); the inner center $c$ has degree $3 \cdot 2^{d-1}$ ($6$ for $d=2$, $12$ for $d=3$); all deeper vertices have degree $\le 6$. Thus $\qmax(\mathcal{C}_{12}^{(2)}) = \qmax(\mathcal{C}_{12}^{(3)}) = 12$.
+
+By exact recursive star-triangle decimation of a single $d$-step triangulated triangle, the interior weight $e_d(t)$ added to each side of $(w_0,w_1,w_2)$ satisfies $e_0(t) = 0$ and, for $d \ge 1$,
+\begin{equation}\label{eq:apoll-cav}
+w_{\mathrm{sp}} = \parop\bigl(t,\, \parop(e_{d-1}, e_{d-1})\bigr), \qquad
+\left(\frac{1+e_d}{1-e_d}\right)^{\!2} = \left(\frac{1+e_{d-1}}{1-e_{d-1}}\right)^{\!2} \cdot \frac{1 + 3 w_{\mathrm{sp}}^2}{1 - w_{\mathrm{sp}}^2},
+\end{equation}
+because decimating the central spin $c$ multiplies the outer weight $(1+e_{d-1})^3$ and $(1+e_{d-1})(1-e_{d-1})^2$ by $(1+w_{\mathrm{sp}})^3 + (1-w_{\mathrm{sp}})^3 = 2(1 + 3w_{\mathrm{sp}}^2)$ and $(1+w_{\mathrm{sp}})^2(1-w_{\mathrm{sp}}) + (1-w_{\mathrm{sp}})^2(1+w_{\mathrm{sp}}) = 2(1 - w_{\mathrm{sp}}^2)$, respectively. Every base edge of $\Delta$ borders one upward triangle and one downward triangle, so decimating all cavities reduces $\mathcal{C}_{12}^{(d)}$ to the uniform triangular lattice with effective bond weight $F_d(t) = \parop\bigl(t,\, g_{\mathrm{cav}}(t, \parop(t, e_d(t)))\bigr)$. Hence $t_{\mathrm{c}}(\mathcal{C}_{12}^{(d)})$ is the unique root of $F_d(t) = 2 - \sqrt{3}$ in $(0,1)$.
+
+We now certify $t_{\mathrm{c}}(\mathcal{C}_{12}^{(2)}) < t_0 < t_{\mathrm{c}}(\text{Laves-Star})$ at the rational midpoint $t_0 := \frac{197}{1000}$ purely by exact rational arithmetic:
+\begin{enumerate}
+\item \emph{Certifying $t_0 < t_{\mathrm{c}}(\text{Laves-Star})$.} Since $h(t) = \frac{t(1+t)}{1 + t(2t-1)}$ is strictly increasing on $(0,1)$ and $h(t_{\mathrm{c}}(\text{Laves-Star})) = 2 - \sqrt{3}$, we evaluate $h(t_0) = \frac{235809}{880618} < 2$. Direct integer arithmetic yields
+\[
+\bigl(2 \cdot 880618 - 235809\bigr)^2 - 3 \cdot 880618^2 \;=\; 463\,346\,818 > 0,
+\]
+hence $h(t_0) < 2 - \sqrt{3}$ and $t_0 < t_{\mathrm{c}}(\text{Laves-Star})$.
+
+\item \emph{Certifying $t_{\mathrm{c}}(\mathcal{C}_{12}^{(2)}) < t_0$.} By strict monotonicity of $\parop$,~\eqref{eq:apoll-cav}, and Proposition~\ref{prop:cavity-formula}, propagating rational lower brackets yields a rigorous lower bound on $F_2(t_0)$:
+\begin{itemize}
+\item At $d=1$, $R^2 = \frac{1+3t_0^2}{1-t_0^2} = \frac{1116427}{961191}$. Taking $r_{\mathrm{lo}} = \frac{107773}{100000}$ satisfies $r_{\mathrm{lo}}^2 < R^2$, giving $e_1(t_0) > u_{\mathrm{lo}} := \frac{r_{\mathrm{lo}} - 1}{r_{\mathrm{lo}} + 1} = \frac{7773}{207773}$.
+\item At $d=2$, substituting $u_{\mathrm{lo}}$ into~\eqref{eq:apoll-cav} gives $w_{\mathrm{sp}} > \parop(t_0, \parop(u_{\mathrm{lo}}, u_{\mathrm{lo}}))$ and $\bigl(\frac{1 + e_{2,\mathrm{lo}}}{1 - e_{2,\mathrm{lo}}}\bigr)^2 < \bigl(\frac{1+u_{\mathrm{lo}}}{1-u_{\mathrm{lo}}}\bigr)^2 \frac{1+3w_{\mathrm{sp}}^2}{1-w_{\mathrm{sp}}^2}$ for $e_{2,\mathrm{lo}} := \frac{2087}{20000}$, hence $e_2(t_0) > e_{2,\mathrm{lo}}$.
+\item Setting $t_{\mathrm{in},\mathrm{lo}} := \parop(t_0, e_{2,\mathrm{lo}})$ and $\lambda_{\mathrm{lo}} := \bigl(\frac{1+t_{\mathrm{in},\mathrm{lo}}}{1-t_{\mathrm{in},\mathrm{lo}}}\bigr)^2$ in~\eqref{eq:cavity-ratio} certifies
+\[
+\left(\frac{1 + g_{\mathrm{lo}}}{1 - g_{\mathrm{lo}}}\right)^{\!2}
+\;<\; 1 + \frac{16t_0^2\lambda_{\mathrm{lo}}}{(1-t_0^2)^2(\lambda_{\mathrm{lo}}+3)}
+\]
+for $g_{\mathrm{lo}} := \frac{3799}{50000}$, hence $g_{\mathrm{cav}}(t_0, \parop(t_0, e_2(t_0))) > g_{\mathrm{lo}}$.
+\item Finally, $F_{\mathrm{lo}} := \parop(t_0, g_{\mathrm{lo}}) = \frac{13649000}{50748403} \approx 0.268954 < 2$ satisfies $(2 - F_{\mathrm{lo}})^2 < 3$, so $F_2(t_0) > F_{\mathrm{lo}} > 2 - \sqrt{3}$, proving $t_{\mathrm{c}}(\mathcal{C}_{12}^{(2)}) < t_0$.
+\end{itemize}
+\end{enumerate}
+Each rational inequality above is verified without floating point in \texttt{Cavity\-Refutation.lean}. Solving $F_2(t) = 2 - \sqrt{3}$ and $F_3(t) = 2 - \sqrt{3}$ yields $\Tc(\mathcal{C}_{12}^{(2)})/J \approx 5.023827$ and $\Tc(\mathcal{C}_{12}^{(3)})/J \approx 5.207067$ (independently confirmed to $10$ significant digits by full un-decimated Kac--Ward determinants of sizes $48\times 48$ and $102\times 102$).
+\end{proof}
+
+\section{Complete Refutation for All Integers $\qmax \ge 8$}\label{sec:all-q}
+
+To settle every integer $\qmax \ge 8$ with zero gaps, we combine a four-line local monotonicity lemma with a finite family of $\sqrt{3}\times\sqrt{3}$-supercell triangulations covering $q \in \{8,9,10,11\}$ and the complete dyadic block $q \in \{12,13,\dots,23\}$.
+
+\begin{lemma}[Local Planar Degree-Bumping Lemma]\label{lem:bump}
+Let $G$ be a simple periodic convex planar triangulation with maximal coordination number $q_0 \ge 6$. For every integer $r \ge 1$, there exists a simple periodic convex planar triangulation $G' \supset G$ with $\qmax(G') = q_0 + r$ and $\Tc(G') \ge \Tc(G)$.
+\end{lemma}
+
+\begin{proof}
+Pick a single vertex $u$ in the unit cell of $G$ with $\deg_G(u) = q_0$ and a triangular face $(u,a,b)$ incident to $u$. All modifications are performed strictly inside the interior of $(u,a,b)$ (repeated periodically in each unit cell):
+\begin{itemize}
+\item If $r = 1$, insert one interior vertex $x_1$ connected to $u, a, b$. Then $\deg_{G'}(u) = q_0 + 1$, $\deg_{G'}(a) \le q_0 + 1$, $\deg_{G'}(b) \le q_0 + 1$, and $\deg_{G'}(x_1) = 3 < q_0 + 1$.
+\item If $r \ge 2$, insert $x_1$ inside $(u,a,b)$ connected to $u, a, b$; insert $x_2$ inside $(u, x_1, b)$ connected to $u, x_1, b$; and inductively for $j = 3, \dots, r$, insert $x_j$ inside $(u, x_{j-2}, x_{j-1})$ connected to $u, x_{j-2}, x_{j-1}$. Then $\deg_{G'}(u) = q_0 + r$, $\deg_{G'}(a) \le q_0 + 1 < q_0 + r$, $\deg_{G'}(b) \le q_0 + 2 \le q_0 + r$, and every newly inserted vertex $x_j$ has degree at most $5 < q_0 + r$.
+\end{itemize}
+Thus $G'$ is a simple periodic convex planar triangulation with $\qmax(G') = q_0 + r$. Because $G'$ is a ferromagnetic supergraph of $G$, Griffiths' second inequality~\cite{Griffiths1967} implies $\langle s_i s_j \rangle_{G'}(\beta) \ge \langle s_i s_j \rangle_G(\beta)$ for all $i,j \in V(G)$ and all $\beta > 0$, whence $\Tc(G') \ge \Tc(G)$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Explicit periodic planar triangulations on the $\sqrt{3}\times\sqrt{3}$ triangular supercell refuting $\Tc^*(q)$ for $q \in \{8,9,10,11\}$ and beating $\Tc^*(q+1)$ across the complete dyadic block $q \in \{12,\dots,23\}$. Each base hub starts at degree $6$; placing a star adds $+1$, a base cavity adds $+2$, a corner-starred cavity adds $+3$, and an edge-starred cavity adds $+4$ to each of the $3$ hubs.}
+\label{tab:dyadic}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}clcccc@{}}
+\toprule
+$\qmax$ & Supercell face assignment (3 UP; 3 DOWN) & Cavity $\mathcal{K}$ & $\Tc/J$ & Target & Margin \\
+\midrule
+$8$  & $1$ base; empty & $\mathcal{K}_8$ ($\deg\le 8$) & $4.223461$ & $\Tc^*(8)=4.190888$  & $+0.032573$ \\
+$9$  & $1$ base; $1$ star & $\mathcal{K}_8$ ($\deg\le 8$) & $4.433754$ & $\Tc^*(9)=4.423391$  & $+0.010363$ \\
+$10$ & $2$ base; empty & $\mathcal{K}_8$ ($\deg\le 8$) & $4.694269$ & $\Tc^*(10)=4.634692$ & $+0.059577$ \\
+$11$ & $2$ base; $1$ star & $\mathcal{K}_8$ ($\deg\le 8$) & $4.865862$ & $\Tc^*(11)=4.828399$ & $+0.037463$ \\
+\midrule
+$12$ & $3$ base; empty & depth-$3$ ($\deg\le 12$) & $5.207067$ & $\Tc^*(13)=5.173445$ & $+0.033622$ \\
+$13$ & $3$ base; $1$ star & depth-$3$ ($\deg\le 12$) & $5.347986$ & $\Tc^*(14)=5.328648$ & $+0.019338$ \\
+$14$ & $3$ base; $1$ base & depth-$3$ ($\deg\le 12$) & $5.513073$ & $\Tc^*(15)=5.474259$ & $+0.038814$ \\
+$15$ & $3$ base; $1$ base, $1$ star & depth-$3$ ($\deg\le 12$) & $5.648051$ & $\Tc^*(16)=5.611416$ & $+0.036635$ \\
+$16$ & $3$ base; $2$ base & depth-$3$ ($\deg\le 12$) & $5.796238$ & $\Tc^*(17)=5.741064$ & $+0.055174$ \\
+$17$ & $3$ base; $2$ base, $1$ star & depth-$3$ ($\deg\le 12$) & $5.924092$ & $\Tc^*(18)=5.863996$ & $+0.060096$ \\
+$18$ & $3$ base; $3$ base & depth-$3$ ($\deg\le 12$) & $6.056580$ & $\Tc^*(19)=5.980886$ & $+0.075694$ \\
+$19$ & $1$ corner, $2$ base; $3$ base & depth-$3$ ($\deg\le 13$) & $6.139988$ & $\Tc^*(20)=6.092311$ & $+0.047677$ \\
+$20$ & $1$ edge, $2$ base; $3$ base & depth-$3$ ($\deg\le 12$) & $6.233704$ & $\Tc^*(21)=6.198766$ & $+0.034938$ \\
+$21$ & $1$ edge, $1$ corner, $1$ base; $3$ base & depth-$3$ ($\deg\le 13$) & $6.313176$ & $\Tc^*(22)=6.300685$ & $+0.012491$ \\
+$22$ & $1$ edge, $2$ base; $1$ edge, $2$ base & $\mathcal{K}_{15}$ ($\deg\le 15$) & $6.539625$ & $\Tc^*(23)=6.398444$ & $+0.141181$ \\
+$23$ & $1$ edge, $1$ corner, $1$ base; $1$ edge, $2$ base & $\mathcal{K}_{15}$ ($\deg\le 15$) & $6.611873$ & $\Tc^*(24)=6.492375$ & $+0.119498$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-q}]
+Consider the $\sqrt{3}\times\sqrt{3}$ supercell of $\Delta$ spanned by $B_1 = 2a_1 - a_2$ and $B_2 = a_1 + a_2$, which contains $3$ base hubs, $3$ upward triangles, and $3$ downward triangles, with every triangle touching each of the $3$ hub classes exactly once. Inside any chosen triangle $(u,v,z)$ of this supercell, we allow four $S_3$-symmetric triangulated insertions:
+\begin{enumerate}
+\item \emph{Star} ($+1$ to each hub): a single degree-$3$ vertex at the centroid.
+\item \emph{Base cavity} ($+2$ to each hub): the mid-triangle gadget $\mathcal{G}(t_{\mathrm{in}})$ filled with an interior triangulation $\mathcal{K}$ of maximal vertex degree $\le \qmax$.
+\item \emph{Corner-starred cavity} ($+3$ to each hub): a base cavity together with one degree-$3$ star inside each of the three corner triangles $(u,w_0,w_2)$, $(v,w_1,w_0)$, $(z,w_2,w_1)$ (raising $\deg(w_i)$ by $+2$).
+\item \emph{Edge-starred cavity} ($+4$ to each hub): a base cavity together with one degree-$3$ star inside each of the three edge triangles $(u,v,w_0)$, $(v,z,w_1)$, $(z,u,w_2)$ (raising $\deg(w_i)$ by $+1$).
+\end{enumerate}
+We use three explicit planar cavity cores $\mathcal{K}$ inside $(w_0,w_1,w_2)$:
+\begin{itemize}
+\item $\mathcal{K}_8$ (for $q \in \{8,9,10,11\}$): one nested mid-triangle $(a_0,a_1,a_2)$ inside $(w_0,w_1,w_2)$, three degree-$3$ stars in the outer sub-triangles $(w_k,w_{k+1},a_k)$, and a depth-$2$ Apollonian core inside $(a_0,a_1,a_2)$ ($10$ internal vertices inside $(w_0,w_1,w_2)$; every vertex has degree $\le 8$, giving a $16$-vertex unit cell at $q = 8$).
+\item Depth-$3$ Apollonian core (for $q \in \{12,\dots,21\}$): $13$ internal vertices inside $(w_0,w_1,w_2)$, $\deg(w_i) = 11$ (or $13$ with corner stars), $\deg(c) = 12$.
+\item $\mathcal{K}_{15}$ (for $q \in \{22,23\}$): depth-$2$ Apollonian core inside $(w_0,w_1,w_2)$ with a further depth-$2$ Apollonian subdivision of each of the three outer triangles $(w_k,w_{k+1},s_{k,k+1})$ and one star inside each of the six inner triangles around $c$ ($\deg(c) = 12$, $\deg(w_i) \le 17 < 22$).
+\end{itemize}
+
+For each of the $16$ supercell lattices $\Lambda_8, \dots, \Lambda_{23}$ listed in Table~\ref{tab:dyadic}, decimating the cavities reduces the supercell to a $3$-vertex periodic triangular lattice with exact effective edge weights, whose critical weight $t_{\mathrm{c}}(\Lambda_q)$ is computed by the exact $18\times 18$ weighted Kac--Ward determinant (and verified independently against the full un-decimated Kac--Ward matrix and $3\times 3$-patch straight-line planarity checks for $\Lambda_8$, $\mathcal{C}_{12}^{(2)}$, and $\mathcal{C}_{12}^{(3)}$). Table~\ref{tab:dyadic} shows that:
+\begin{itemize}
+\item For $q \in \{8,9,10,11\}$, $\Tc(\Lambda_q) > \Tc^*(q)$ with margins from $+0.0104$ to $+0.0596$.
+\item For every $q_0 \in \{12,13,\dots,23\}$, $\Tc(\Lambda_{q_0}) > \Tc^*(q_0 + 1)$ with margins from $+0.0125$ to $+0.1412$.
+\end{itemize}
+Now let $q \ge 12$ be \emph{any} integer. Dividing repeatedly by $2$ writes $q = 2^n q_0 + r$ for unique integers $n \ge 0$, $q_0 \in \{12,\dots,23\}$, and $0 \le r < 2^n$, so $2^n q_0 \le q < 2^n(q_0 + 1)$. Applying $n$ steps of iterative triangulation~\eqref{eq:g-h} to $\Lambda_{q_0}$ yields a simple periodic convex planar triangulation $\mathcal{T}^n(\Lambda_{q_0})$ with maximal coordination number $2^n q_0$. Because $g$ is strictly increasing on $(0,1)$ and $t_{\mathrm{c}}(\Lambda_{q_0}) < t_{\mathrm{c}}^*(q_0 + 1)$, the defining functional equation $t_{\mathrm{c}}^*(2^n x) = g^n(t_{\mathrm{c}}^*(x))$ of~\cite{JWB2026} gives
+\[
+t_{\mathrm{c}}\bigl(\mathcal{T}^n(\Lambda_{q_0})\bigr)
+= g^n\bigl(t_{\mathrm{c}}(\Lambda_{q_0})\bigr)
+< g^n\bigl(t_{\mathrm{c}}^*(q_0 + 1)\bigr)
+= t_{\mathrm{c}}^*\bigl(2^n(q_0 + 1)\bigr)
+< t_{\mathrm{c}}^*(q),
+\]
+where the last inequality uses strict monotonicity of $t_{\mathrm{c}}^*$. Hence $\Tc(\mathcal{T}^n(\Lambda_{q_0})) > \Tc^*(q)$. If $r = 0$, we are done; if $r \ge 1$, applying Lemma~\ref{lem:bump} to $\mathcal{T}^n(\Lambda_{q_0})$ raises its maximal coordination number to exact $2^n q_0 + r = q$ without decreasing $\Tc$, yielding a simple periodic convex planar triangulation with $\qmax = q$ and $\Tc > \Tc^*(q)$.
+\end{proof}
+
+\section{Discussion and Verification}\label{sec:discussion}
+
+Our results sharpen the bounds on the maximal ferromagnetic Ising critical temperature for periodic planar lattices: $\Tc^{\max}(q)/J = \Theta(\sqrt{q})$, with explicit constants $\sqrt{2/(3\ln 3)} \approx 0.7790$ below and $\sqrt{8} \approx 2.8284$ above (and the elementary bound $\sqrt{12(q-3)}$ beating~\eqref{eq:jb-linear} for all $q \ge 29$). Two sharp open questions remain:
+\begin{enumerate}
+\item \emph{The sharp leading constant $C^* = \lim_{q\to\infty} (\Tc^{\max}(q)/J)/\sqrt{q}$.} Does replacing the triangular base of $\mathcal{B}_m$ by an optimal isoradial or non-uniform base push the lower constant above $\sqrt{2/(3\ln 3)} \approx 0.7790$ (for isoradial weights $\sum_{e\ni v} K_e \to \pi/2$, suggesting $\sqrt{2/\pi} \approx 0.7979$)? Conversely, can the non-backtracking or Kac--Ward spectral radius of planar graphs be bounded strictly below the Dvo\v{r}\'ak--Mohar adjacency constant $\sqrt{8}$?
+\item \emph{The single case $\qmax = 7$.} Does there exist a periodic planar tessellation with $\qmax = 7$ exceeding $\Tc^*(7)/J \approx 3.932328$ (above our $(7,7,7,3)$ benchmark $3.910668$), or is $\qmax = 7$ the unique intermediate degree where $\Tc^*(7)$ holds?
+\end{enumerate}
+
+\paragraph{Formal and Computational Verification.}
+All core algebraic, spectral, and combinatorial results are machine-checked in Lean~4.36.0 in the companion repository. Specifically, \texttt{Spectral\-Upper\-Bound.lean} proves the universal $3$-orientation Cauchy--Schwarz bound $(x^{\mathsf{T}} A x)^2 \le 12(q-3)\|x\|_2^4$, the non-backtracking domination step, Lemma~\ref{lem:bump}, and the dyadic decomposition $q = 2^n q_0 + r$; meanwhile, \texttt{Cavity\-Refutation.lean} proves the closed-form identity~\eqref{eq:cavity-ratio}, monotonicity of $\parop$ and $g_{\mathrm{cav}}$, the complete exact rational certificate for Theorem~\ref{thm:q12}, and the universal algebraic step for Theorem~\ref{thm:lower}. An independent Python script (\texttt{verify\_planar\_ising.py}) checks straight-line $3\times 3$-patch planarity (zero crossings, zero parallel edges, $E = 3V$), full un-decimated Kac--Ward determinants, the spectral chain~\eqref{eq:upper-chain}, Table~\ref{tab:dyadic}, and the banana bounds for $1 \le m \le 200$.
+
+\begin{thebibliography}{9}
+
+\bibitem{JB2026}
+D.~N. Joseph and I.~Boettcher,
+\emph{Exact critical-temperature bounds for two-dimensional Ising models},
+Phys.\ Rev.\ E \textbf{113}, 064113 (2026).
+
+\bibitem{JWB2026}
+D.~N. Joseph, C.~M. Walsh, and I.~Boettcher,
+\emph{Families of planar lattices with arbitrarily high $T_{\mathrm{c}}$ for the ferromagnetic Ising model},
+Phys.\ Rev.\ E \textbf{114}, 024133 (2026); arXiv:2605.10017v2.
+
+\bibitem{He2026}
+Z.~He,
+\emph{Periodic planar triangulations beyond an Apollonian Ising bound},
+Zenodo (Nov.\ 30, 2026), \href{https://doi.org/10.5281/zenodo.24699098}{doi:10.5281/zenodo.24699098}.
+
+\bibitem{Cimasoni2012}
+D.~Cimasoni,
+\emph{The critical Ising model via Kac--Ward matrices},
+Commun.\ Math.\ Phys.\ \textbf{316}, 99--126 (2012).
+
+\bibitem{KW1952}
+M.~Kac and J.~C. Ward,
+\emph{A combinatorial solution of the two-dimensional Ising model},
+Phys.\ Rev.\ \textbf{88}, 1332--1337 (1952).
+
+\bibitem{DM2010}
+Z.~Dvo\v{r}\'ak and B.~Mohar,
+\emph{Spectral radius of finite and infinite planar graphs and of graphs of bounded genus},
+J.\ Combin.\ Theory Ser.\ B \textbf{100}, 713--718 (2010).
+
+\bibitem{Hakimi1965}
+S.~L. Hakimi,
+\emph{On the degrees of the vertices of a directed graph},
+J.\ Franklin Inst.\ \textbf{279}, 290--308 (1965).
+
+\bibitem{Griffiths1967}
+R.~B. Griffiths,
+\emph{Correlations in Ising ferromagnets. I, II},
+J.\ Math.\ Phys.\ \textbf{8}, 478--489 (1967).
+
+\end{thebibliography}
+
+\end{document}

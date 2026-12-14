@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Refuting Apollonian Ising Optimality for Every Coordination Number q_max >= 8"
+authors:
+  - family-names: "Gowda"
+    given-names: "Nathan Orlando"
+    email: "nathan25002@mail.unpad.ac.id"
+    affiliation: "Universitas Padjadjaran, Indonesia"
+    orcid: "https://orcid.org/0009-0008-6953-8905"
+version: "1.0.0"
+date-released: "2026-12-14"
+license: MIT
+repository-code: "https://github.com/nathanorlandogowda/planar-ising-tc-scaling"
+keywords:
+  - Ising model
+  - planar lattices
+  - critical temperature
+  - Kac-Ward matrix
+  - spectral graph theory
+  - star-triangle transformation
