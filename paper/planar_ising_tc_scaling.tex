@@ -65,9 +65,9 @@ Constructing the unique continuous extension $\Tc^*(q)/J = 1/\artanh(t_{\mathrm{
 
 In a recent preprint, He~\cite{He2026} refuted this conjecture at $\qmax = 192$ using edge-subdivided triangulations whose comparison model decouples into $m$ parallel two-paths per edge, established the asymptotic square-root order $\Tc^{\max}(q)/J = \Theta(\sqrt{q})$ (with upper bound $2\sqrt{3q}$), and explicitly left open both the optimal leading constant and the smallest coordination number of a counterexample.
 
-In this paper we resolve the entire low-degree regime and refute $\Tc \le \Tc^*(\qmax)$ for \emph{every} integer $\qmax \ge 8$—including the first nontrivial Apollonian lattice itself (Laves-Star, $\qmax = 12$)—while sharpening the universal upper bound and giving an exact universal lower bound for all $m \ge 1$.
+In this paper we analyze the low-degree regime and refute $\Tc \le \Tc^*(\qmax)$ for \emph{every} integer $\qmax \ge 8$—including the first nontrivial Apollonian lattice itself (Laves-Star, $\qmax = 12$)—while sharpening the universal upper bound and giving an exact universal lower bound for all $m \ge 1$.
 
-\begin{theorem}[Universal Square-Root Upper Bound]\label{thm:upper}
+\begin{theorem}[Square-Root Upper Bound]\label{thm:upper}
 For every simple periodic planar lattice $G$ in $\mathbb{R}^2$ with maximal coordination number $\qmax \ge 6$ and uniform ferromagnetic coupling $J > 0$,
 \begin{equation}\label{eq:upper-chain}
 \frac{\Tc(G)}{J} \;<\; \frac{1}{t_{\mathrm{c}}(G)} \;\le\; \rho\bigl(W(0)\bigr) \;\le\; \rho\bigl(B(0)\bigr) \;<\; \rho\bigl(A(0)\bigr) \;\le\; \sqrt{12(\qmax - 3)},
@@ -119,7 +119,7 @@ For every integer $q \ge 8$, there exists a simple periodic convex planar triang
 Since $\qmax = 6$ is proved sharp by~\cite{JB2026}, Theorem~\ref{thm:all-q} leaves $\qmax = 7$ as the sole integer above $6$ where $\Tc \le \Tc^*(\qmax)$ remains open. On the triangular lattice, every hub has only $+1$ spare degree at $\qmax = 7$, creating a one-edge Griffiths bottleneck that precludes two-edge cavity amplification. Placing a degree-$3$ star in one-third of all upward triangles yields a uniform $(7,7,7,3)$ periodic triangulation ($4$ vertices per unit cell) with $\Tc/J \approx 3.910668$, improving on the Spotted Triangular value $3.845$ in~\cite{JWB2026} and approaching $\Tc^*(7)/J \approx 3.932328$ within $0.0217$.
 \end{remark}
 
-\section{Universal Square-Root Upper Bound}\label{sec:upper}
+\section{Square-Root Upper Bound}\label{sec:upper}
 
 We give a self-contained proof of Theorem~\ref{thm:upper}.
 
@@ -251,7 +251,7 @@ K_{\mathrm{eff}}(K) \;=\; K + m\artanh\bigl(\tanh^2 K\bigr).
 \]
 Because $K_{\mathrm{eff}}$ is strictly increasing on $(0,\infty)$ with $\lim_{K\to 0^+} K_{\mathrm{eff}}(K) = 0$ and $\lim_{K\to\infty} K_{\mathrm{eff}}(K) = \infty$, criticality occurs at the unique positive solution $\Kc$ of $K_{\mathrm{eff}}(\Kc) = \Kc^\Delta = \tfrac{1}{4}\ln 3$, establishing~\eqref{eq:banana-exact}.
 
-To prove the universal lower bound~\eqref{eq:lower-explicit}, set $K_0 := \sqrt{\Kc^\Delta / m}$. Since $\Kc^\Delta = \tfrac{1}{4}\ln 3 \approx 0.274653 < 1$ and $m \ge 1$, we have $0 < K_0 < 1$. We use two elementary inequalities valid for all $x > 0$:
+To prove the explicit lower bound~\eqref{eq:lower-explicit}, set $K_0 := \sqrt{\Kc^\Delta / m}$. Since $\Kc^\Delta = \tfrac{1}{4}\ln 3 \approx 0.274653 < 1$ and $m \ge 1$, we have $0 < K_0 < 1$. We use two elementary inequalities valid for all $x > 0$:
 \begin{equation}\label{eq:elem-hyp}
 \artanh(y) > y \quad (0 < y < 1), \qquad \tanh(x) > \frac{x}{1 + x^2/2} \quad (x > 0).
 \end{equation}
@@ -444,6 +444,10 @@ Our results sharpen the bounds on the maximal ferromagnetic Ising critical tempe
 
 \paragraph{Formal and Computational Verification.}
 All core algebraic, spectral, and combinatorial results are machine-checked in Lean~4.36.0 in the companion repository. Specifically, \texttt{Spectral\-Upper\-Bound.lean} proves the universal $3$-orientation Cauchy--Schwarz bound $(x^{\mathsf{T}} A x)^2 \le 12(q-3)\|x\|_2^4$, the non-backtracking domination step, Lemma~\ref{lem:bump}, and the dyadic decomposition $q = 2^n q_0 + r$; meanwhile, \texttt{Cavity\-Refutation.lean} proves the closed-form identity~\eqref{eq:cavity-ratio}, monotonicity of $\parop$ and $g_{\mathrm{cav}}$, the complete exact rational certificate for Theorem~\ref{thm:q12}, and the universal algebraic step for Theorem~\ref{thm:lower}. An independent Python script (\texttt{verify\_planar\_ising.py}) checks straight-line $3\times 3$-patch planarity (zero crossings, zero parallel edges, $E = 3V$), full un-decimated Kac--Ward determinants, the spectral chain~\eqref{eq:upper-chain}, Table~\ref{tab:dyadic}, and the banana bounds for $1 \le m \le 200$.
+
+
+\medskip
+\noindent\textbf{Disclosure.} AI tools were used to assist with the computations, verification code, and drafting. The author takes full responsibility for the content.
 
 \begin{thebibliography}{9}
 

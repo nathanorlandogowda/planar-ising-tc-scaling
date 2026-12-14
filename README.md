@@ -1,5 +1,13 @@
 # Refuting Apollonian Ising Optimality for Every Coordination Number $q_{\max} \ge 8$
 
+## Verification Status Table
+
+| Result in Paper | Status | Notes on Coverage |
+|---|---|---|
+| Square-root upper bound on $T_c$ for periodic planar tessellations | PROVEN BY HAND; CHECKED IN LEAN 4 (spectral bound) | Core spectral/algebraic bound formalized in Lean 4; Kac–Ward determinant setup proved analytically in the paper. |
+| Refutation of Apollonian $T_c$ optimality for all $q_{\max} \ge 8$ | PROVEN BY HAND; CHECKED BY COMPUTER; CHECKED IN LEAN 4 (algebraic inequalities) | Analytic construction and Kac–Ward determinant evaluation verified in Python and Lean 4. |
+
+
 This repository contains the manuscript, Lean 4 formalization, and independent Python verification suite accompanying the paper *"Refuting Apollonian Ising Optimality for Every Coordination Number $q_{\max} \ge 8$"* by Nathan Orlando Gowda.
 
 ## Main Results
@@ -32,3 +40,7 @@ python code/verify_planar_ising.py
 ## License
 
 MIT License (see `LICENSE`).
+
+## Disclosure
+
+AI tools were used to assist with the computations, verification code, and drafting. The author takes full responsibility for the content.
