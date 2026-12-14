@@ -1,0 +1,21 @@
+{
+  "title": "Refuting Apollonian Ising Optimality for Every Coordination Number q_max >= 8",
+  "description": "Counterexamples to the conjecture T_c <= T_c*(q_max) of Joseph, Walsh and Boettcher (Phys. Rev. E 114, 024133, 2026) for every integer q_max >= 8, extending the earlier counterexample of He (doi:10.5281/zenodo.24699098). The paper also gives square-root upper and lower bounds on the critical temperature of periodic planar Ising lattices in terms of q_max, building on Joseph and Boettcher (Phys. Rev. E 113, 064113, 2026). Coordination numbers q_max <= 7 are not covered. This is a preprint and has not been peer reviewed. The Lean 4 files check only the parts listed in the README; the remaining arguments are proved in the paper and tested by computer. AI tools were used to assist with the computations, verification code, and drafting. The author takes full responsibility for the content.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Gowda, Nathan Orlando",
+      "affiliation": "Universitas Padjadjaran",
+      "orcid": "0009-0008-6953-8905"
+    }
+  ],
+  "license": "MIT",
+  "version": "v1.1",
+  "keywords": [
+    "Ising model",
+    "critical temperature",
+    "planar lattices",
+    "Kac-Ward determinant"
+  ]
+}
